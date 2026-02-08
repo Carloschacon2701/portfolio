@@ -14,7 +14,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 px-6 py-16 md:px-12 lg:px-24">
+    <footer className="border-t border-white/10 bg-[#0a0618] px-6 py-16 md:px-12 lg:px-24">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}

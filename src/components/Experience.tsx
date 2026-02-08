@@ -29,6 +29,7 @@ function ExperienceIllustration() {
         src='/image.svg'
         width={500}
         height={500}
+        alt="Experience Illustration"
       />
 
     </div>

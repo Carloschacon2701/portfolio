@@ -151,22 +151,7 @@ const TextType = ({
         }
 
         return () => clearTimeout(timeout);
-    }, [
-        currentCharIndex,
-        displayedText,
-        isDeleting,
-        typingSpeed,
-        deletingSpeed,
-        pauseDuration,
-        textArray,
-        currentTextIndex,
-        loop,
-        initialDelay,
-        isVisible,
-        reverseMode,
-        variableSpeed,
-        onSentenceComplete
-    ]);
+    }, [currentCharIndex, displayedText, isDeleting, typingSpeed, deletingSpeed, pauseDuration, textArray, currentTextIndex, loop, initialDelay, isVisible, reverseMode, variableSpeed, onSentenceComplete, getRandomSpeed]);
 
     const shouldHideCursor =
         hideCursorWhileTyping && (currentCharIndex < textArray[currentTextIndex].length || isDeleting);
@@ -174,9 +159,9 @@ const TextType = ({
     return createElement(
         Component,
         {
-            ref: containerRef,
             className: `text-type ${className}`,
             ...props
+            // Note: ref is intentionally omitted to avoid accessing refs during render
         },
         <span className="text-type__content" style={{ color: getCurrentTextColor() || 'inherit' }}>
             {displayedText}

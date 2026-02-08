@@ -48,6 +48,17 @@ body {
   background-clip: text;
 }
 
+/* Name - hot pink with neon glow */
+.name-glow {
+  color: #ff0080;
+  font-weight: 700;
+  text-shadow:
+    0 0 10px rgba(255, 0, 128, 0.8),
+    0 0 20px rgba(255, 0, 128, 0.6),
+    0 0 40px rgba(255, 0, 136, 0.4),
+    0 0 60px rgba(255, 20, 147, 0.3);
+}
+
 /* Smooth scroll */
 html {
   scroll-behavior: smooth;
@@ -99,3 +110,28 @@ html {
 .code-bool { color: var(--code-bool); }
 .code-num { color: var(--code-num); }
 .code-punctuation { color: var(--code-punctuation); }
+
+/* Skills marquee */
+.skills-marquee-wrapper {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.skills-marquee-track {
+  animation: skills-marquee 35s linear infinite;
+  width: max-content;
+}
+
+.skill-card {
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.2), 0 0 20px rgba(139, 92, 246, 0.08);
+  transition: box-shadow 0.2s ease;
+}
+
+.skill-card:hover {
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.35), 0 0 28px rgba(139, 92, 246, 0.15);
+}
+
+@keyframes skills-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

@@ -14,11 +14,9 @@ import TextType from "./TextType";
 
 const name = "Daniel Chacón";
 const rotatingTitles = [
-  "Full-Stack Web Developer.",
+  "Developer.",
   "Engineer.",
   "Architect.",
-  "Innovator.",
-  "Designer.",
 ];
 const resumeUrl = "#"; // Replace with your resume URL
 
@@ -37,18 +35,17 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-screen flex-col items-center px-6 pt-28 pb-20 md:px-12 lg:px-24"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-        {/* Left: Headline + CTA */}
-
-        <div className="w-full max-w-md shrink-0">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-12 lg:flex-row lg:items-stretch lg:gap-20">
+        {/* Left: Code section */}
+        <div className="w-full max-w-2xl shrink-0">
           <div className="code-window code-window-grid">
             {/* macOS-style traffic light buttons */}
-            <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
-              <span className="h-3 w-3 rounded-full bg-[#ff5f57]" aria-hidden />
-              <span className="h-3 w-3 rounded-full bg-[#febc2e]" aria-hidden />
-              <span className="h-3 w-3 rounded-full bg-[#28c840]" aria-hidden />
+            <div className="flex items-center gap-2 border-b border-white/5 px-5 py-3.5">
+              <span className="h-3.5 w-3.5 rounded-full bg-[#ff5f57]" aria-hidden />
+              <span className="h-3.5 w-3.5 rounded-full bg-[#febc2e]" aria-hidden />
+              <span className="h-3.5 w-3.5 rounded-full bg-[#28c840]" aria-hidden />
             </div>
-            <pre className="overflow-auto p-5 font-mono text-sm leading-relaxed text-zinc-300" style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace" }}>
+            <pre className="overflow-auto p-6 font-mono text-base leading-relaxed text-zinc-300" style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace" }}>
               <code className="block text-left">
                 <span className="code-kw">const</span>
                 <span className="code-punctuation"> </span>
@@ -143,12 +140,17 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: Code block - editor window style */}
+        {/* Vertical divider
+        <div className="hidden shrink-0 lg:block" aria-hidden>
+          <div className="h-full min-h-70 w-px bg-linear-to-b from-transparent via-white/20 to-transparent" />
+        </div> */}
+
+        {/* Right: Name / hero text section */}
         <div className="flex flex-1 flex-col items-center text-center lg:items-start lg:text-left">
           <h1 className="mb-6 text-2xl font-bold leading-tight tracking-tight md:text-4xl lg:text-5xl">
             Hello,<br />
-            This is {name},<br />
-            I&apos;m a Professional{" "}
+            This is <span className="name-glow">{name}</span>,<br />
+            I&apos;m a Professional Full Stack{" "}
             <span className="inline-block min-w-[2ch] gradient-text">
               <TextType text={rotatingTitles[index]} />
             </span>
