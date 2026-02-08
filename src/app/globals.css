@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0f0a1f;
+  --foreground: #ededed;
+  --muted: #a78bfa;
+  --accent: #a855f7;
+  --purple-light: #c084fc;
+  --purple-dark: #1e1b4b;
 }
 
 @theme inline {
@@ -12,15 +16,78 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/* Dotted grid background */
+.dotted-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(167, 139, 250, 0.15) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #a855f7 0%, #c084fc 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Card design - solid dark grey with glow */
+.card-base {
+  background: #282828;
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card-glow {
+  background: #282828;
+  border-radius: 24px;
+  box-shadow:
+    0 0 40px rgba(168, 85, 247, 0.15),
+    0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card-overlay {
+  background: rgba(40, 40, 40, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+}
+
+/* Code block - editor window style */
+.code-window {
+  background: linear-gradient(145deg, #0d0a14 0%, #12101a 50%, #0f0d14 100%);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.15),
+    0 0 40px rgba(139, 92, 246, 0.12),
+    0 0 80px rgba(59, 130, 246, 0.06);
+  overflow: hidden;
+}
+
+.code-window-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Syntax highlighting */
+.code-kw { color: #f472b6; }        /* keywords: const, function, return, this */
+.code-id { color: #e2e8f0; }       /* identifiers */
+.code-str { color: #fbbf24; }      /* strings - orange-yellow */
+.code-bool { color: #a78bfa; }     /* booleans */
+.code-num { color: #a78bfa; }      /* numbers */
+.code-punctuation { color: #94a3b8; } /* operators, brackets */
