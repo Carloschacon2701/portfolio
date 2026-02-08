@@ -1,8 +1,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import {
+  FaGithub,
+  FaLinkedinIn,
+  FaFacebookF,
+  FaTwitter,
+  FaEnvelope,
+} from "react-icons/fa";
+import { HiOutlineChatAlt2 } from "react-icons/hi";
+import { FiDownload } from "react-icons/fi";
+import TextType from "./TextType";
 
-const name = "Your Name";
+const name = "Daniel Chacón";
 const rotatingTitles = [
   "Full-Stack Web Developer.",
   "Engineer.",
@@ -29,34 +39,7 @@ export default function Hero() {
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
         {/* Left: Headline + CTA */}
-        <div className="flex flex-1 flex-col items-center text-center lg:items-start lg:text-left">
-          <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Hello,<br />
-            This is {name},<br />
-            I&apos;m a Professional{" "}
-            <span className="inline-block min-w-[2ch] gradient-text">
-              {rotatingTitles[index]}
-            </span>
-          </h1>
-          <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-            <a
-              href="#contact"
-              className="rounded-lg bg-purple-600 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-purple-500"
-            >
-              Contact Me
-            </a>
-            <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-white/20 px-6 py-3 text-sm font-medium text-white transition-colors hover:border-purple-500/50 hover:bg-white/5"
-            >
-              Get Resume
-            </a>
-          </div>
-        </div>
 
-        {/* Right: Code block - editor window style */}
         <div className="w-full max-w-md shrink-0">
           <div className="code-window code-window-grid">
             {/* macOS-style traffic light buttons */}
@@ -80,22 +63,30 @@ export default function Hero() {
                 {"\n  "}
                 <span className="code-id">skills</span>
                 <span className="code-punctuation">: [</span>
+                {"\n    "}
                 <span className="code-str">&apos;React&apos;</span>
-                <span className="code-punctuation">, </span>
+                <span className="code-punctuation">,</span>
+                {"\n    "}
                 <span className="code-str">&apos;NextJS&apos;</span>
-                <span className="code-punctuation">, </span>
+                <span className="code-punctuation">,</span>
+                {"\n    "}
                 <span className="code-str">&apos;Redux&apos;</span>
-                <span className="code-punctuation">, </span>
+                <span className="code-punctuation">,</span>
+                {"\n    "}
                 <span className="code-str">&apos;React Query&apos;</span>
-                <span className="code-punctuation">, </span>
+                <span className="code-punctuation">,</span>
                 {"\n    "}
                 <span className="code-str">&apos;Prisma&apos;</span>
-                <span className="code-punctuation">, </span>
+                <span className="code-punctuation">,</span>
+                {"\n    "}
                 <span className="code-str">&apos;Tailwind CSS&apos;</span>
-                <span className="code-punctuation">, </span>
+                <span className="code-punctuation">,</span>
+                {"\n    "}
                 <span className="code-str">&apos;Firebase&apos;</span>
-                <span className="code-punctuation">, </span>
+                <span className="code-punctuation">,</span>
+                {"\n    "}
                 <span className="code-str">&apos;AI Automation&apos;</span>
+                {"\n  "}
                 <span className="code-punctuation">],</span>
                 {"\n  "}
                 <span className="code-id">hardWorker</span>
@@ -151,6 +142,87 @@ export default function Hero() {
             </pre>
           </div>
         </div>
+
+        {/* Right: Code block - editor window style */}
+        <div className="flex flex-1 flex-col items-center text-center lg:items-start lg:text-left">
+          <h1 className="mb-6 text-2xl font-bold leading-tight tracking-tight md:text-4xl lg:text-5xl">
+            Hello,<br />
+            This is {name},<br />
+            I&apos;m a Professional{" "}
+            <span className="inline-block min-w-[2ch] gradient-text">
+              <TextType text={rotatingTitles[index]} />
+            </span>
+          </h1>
+          <div className="flex flex-col items-center gap-6 lg:items-start">
+            {/* Social media icons */}
+            <div className="flex items-center gap-5 text-[#ec4899]">
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-pink-400"
+                aria-label="GitHub"
+              >
+                <FaGithub className="h-6 w-6" />
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-pink-400"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedinIn className="h-6 w-6" />
+              </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-pink-400"
+                aria-label="Facebook"
+              >
+                <FaFacebookF className="h-6 w-6" />
+              </a>
+              <a
+                href="mailto:"
+                className="transition-colors hover:text-pink-400"
+                aria-label="Email"
+              >
+                <FaEnvelope className="h-6 w-6" />
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-pink-400"
+                aria-label="Twitter"
+              >
+                <FaTwitter className="h-6 w-6" />
+              </a>
+            </div>
+            {/* CTA buttons */}
+            <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-lg border border-blue-500/60 px-6 py-3 text-sm font-medium uppercase tracking-wider text-white transition-colors hover:border-blue-400/80 hover:bg-white/5"
+              >
+                Contact Me
+                <HiOutlineChatAlt2 className="h-4 w-4" />
+              </a>
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#ec4899]/60 px-6 py-3 text-sm font-medium uppercase tracking-wider text-white transition-colors hover:border-[#ec4899]/80 hover:bg-white/5"
+              >
+                Get Resume
+                <FiDownload className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+
       </div>
 
       {/* Scroll indicator */}
